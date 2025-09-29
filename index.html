@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery made with a world inside it</title>
+  <meta name="description"
+    content="(The World Is Ours) was a beaufitul project made by Bagaspra16 to celebrate the love between him and Naqi.">
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="dist/assets/memories/memo-18.jpeg" />
+  <link rel="stylesheet" href="dist/output.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <!-- Start - Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Signika:wght@400;700&display=swap" rel="stylesheet">
+  <!-- End - Fonts -->
+  <!-- Start - Fancybox Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+  <script src="https://code.jquery.com/jquery-3.6.3.min.js"
+    integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
+  <!-- End - Fancybox Scripts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      content: ["./dist/*.{html,js}"],
+      theme: {
+        extend:
+                {
+                  fontFamily: {
+                    'nothingyoucoulddo': ['Nothing You Could Do', 'cursive'],
+                    'signika': ['Signika', 'sans-serif'],
+                  },
+                },
+      },
+      plugins: [],
+    }
+  </script>
+</head>
+
+<body
+  class="dark:bg-black bg-white h-screen text-black dark:text-white px-5 md:px-20 opacity-0 animate-fade-in transition duration-500">
+  <!-- Navbar -->
+  <header class="flex w-full overflow-hidden pt-10 pb-1">
+    <!-- Navbar -->
+    <nav id="nav" x-data="{ open: false }" role="navigation" class="w-full">
+      <div class="container mx-auto flex flex-wrap items-center md:flex-no-wrap">
+        <div class="mr-4 md:mr-8">
+          <a href="index.html" class="text-2xl font-signika font-bold">THE WORLD IS OURS</a>
+        </div>
+        <div class="ml-auto md:hidden flex items-center justify-start">
+          <button onclick="menuToggle()" @click="open = !open"
+            class="tap-highlight-transparent text-black dark:text-white w-5 h-5 relative focus:outline-none"
+            @click="open = !open">
+            <span class="sr-only">Open main menu</span>
+            <div class="block w-5 absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
+              <span aria-hidden="true"
+                class="block absolute h-0.5 w-5 bg-current transform transition duration-500 ease-in-out"
+                :class="{'rotate-45': open,' -translate-y-1.5': !open }"></span>
+              <span aria-hidden="true"
+                class="block absolute  h-0.5 w-5 bg-current   transform transition duration-500 ease-in-out"
+                :class="{'opacity-0': open } "></span>
+              <span aria-hidden="true"
+                class="block absolute h-0.5 w-5 bg-current transform  transition duration-500 ease-in-out"
+                :class="{'-rotate-45': open, ' translate-y-1.5': !open}"></span>
+            </div>
+          </button>
+        </div>
+        <div id="menu"
+          class="w-full h-0 transition-all ease-out duration-500 md:transition-none md:w-auto md:flex-grow md:flex md:items-center">
+          <ul id="ulMenu"
+            class="flex flex-col duration-300 ease-out md:space-x-5 sm:transition-none mt-5 md:flex-row md:items-center md:ml-auto md:mt-0 md:pt-0 md:border-0">
+            <li class="group transition duration-300">
+              <a href="#" onclick="showSection('gallery')" class="font-signika text-2xl tap-highlight-transparent">GALLERY
+                <span
+                  class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-black dark:bg-white"></span>
+              </a>
+            </li>
+            <li class="group transition duration-300">
+              <a href="#" onclick="showSection('about')" class="font-signika text-2xl tap-highlight-transparent">ABOUT US
+                <span
+                  class="hidden md:block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-black dark:bg-white"></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- Gallery Section -->
+  <section id="gallery" class="py-16 section-content">
+    <div class="container mx-auto">
+      <h1 class="text-4xl pt-10 pb-8 font-bold">THE STORY IS ALL IN SET HERE</h1>
+      <div class="text-neutral-700">
+      <div class="container w-full">
+        <div class="flex flex-wrap w-full">
+          <div class="flex w-full md:w-1/2 flex-wrap">
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-6.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a person standing in front of a rock formation"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-6.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-3.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a cat laying on top of a sidewalk next to the ocean"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-3.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-2.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a man standing on a beach next to the ocean"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-2.jpeg" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="flex w-full md:w-1/2 flex-wrap">
+            <div class="w-full p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-7.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a snow covered mountain with trees on the side"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-7.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-5.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a branch of a plant floating in a body of water"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-5.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-1.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a blue sky with a lot of red and orange clouds"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-1.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-4.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a view of the ocean from the top of a hill"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-4.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-8.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a pheasant flying in the sky with its wings spread"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-8.jpeg" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex w-full md:w-1/2 flex-wrap">
+            <div class="w-full p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-9.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a statue of a man next to a statue of a woman"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-9.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-10.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a city street with tall buildings in the background"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-10.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-11.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="25 de abril bridge spanning over Tagus river"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-11.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-12.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a lot of lanterns floating in the air at night"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-12.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-13.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a flock of seaguls flying over a body of water"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-13.jpeg" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="flex w-full md:w-1/2 flex-wrap">
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-14.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a statue of a headless angel"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-14.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-15.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="Monument to the Discoveries viewed from top to bottom"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-15.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-16.jpeg"
+                  data-fancybox="gallery">
+                  <img
+                    alt="a group of people walking along the museum of art, architecture and technology of lisbon next to the Tagus river"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-16.jpeg" />
+                </a>
+              </div>
+            </div>
+            <div class="w-full md:w-1/2 p-1">
+              <div class="overflow-hidden h-full w-full">
+                <a href="dist/assets/memories/memo-14.jpeg"
+                  data-fancybox="gallery">
+                  <img alt="a statue of a headless angel"
+                    class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                    src="dist/assets/memories/memo-14.jpeg" />
+                </a>
+              </div>
+            </div>
+              <div class="w-full md:w-1/2 p-1">
+                <div class="overflow-hidden h-full w-full">
+                  <a href="dist/assets/memories/memo-15.jpeg"
+                    data-fancybox="gallery">
+                    <img alt="Monument to the Discoveries viewed from top to bottom"
+                      class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                      src="dist/assets/memories/memo-15.jpeg" />
+                  </a>
+                </div>
+              </div>
+              <div class="flex w-full md:w-1/2 flex-wrap">
+                <div class="w-full p-1">
+                  <div class="overflow-hidden h-full w-full">
+                    <a href="dist/assets/memories/memo-18.jpeg"
+                      data-fancybox="gallery">
+                      <img alt="a statue of a man next to a statue of a woman"
+                        class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                        src="dist/assets/memories/memo-18.jpeg" />
+                    </a>
+                  </div>
+                </div>
+                <div class="w-full p-1">
+                  <div class="overflow-hidden h-full w-full">
+                    <a href="dist/assets/memories/memo-19.jpeg"
+                      data-fancybox="gallery">
+                      <img alt="a statue of a man next to a statue of a woman"
+                        class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                        src="dist/assets/memories/memo-19.jpeg" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="flex w-full md:w-1/2 flex-wrap">
+                <div class="w-full p-1">
+                  <div class="overflow-hidden h-full w-full">
+                    <a href="dist/assets/memories/memo-17.jpeg"
+                      data-fancybox="gallery">
+                      <img alt="a statue of a man next to a statue of a woman"
+                        class="block h-full w-full object-cover object-center opacity-0 animate-fade-in transition duration-500 transform scale-100 hover:scale-110"
+                        src="dist/assets/memories/memo-17.jpeg" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="py-16 section-content hidden">
+    <div class="container mx-auto">
+      <h1 class="text-4xl pt-10 pb-8"><b>ABOUT US</b></h1>
+      <div class="grid grid-cols-2 gap-14 md:gap-20">
+        <div class="col-span-2 md:col-span-1">
+          <div
+            class="bg-white dark:bg-neutral-900 p-5 pb-28 m-6 md:m-12 shadow-lg border border-gray-100 dark:border-neutral-800 hover:rotate-0 transition duration-500 -rotate-6 relative">
+            <img src="dist/assets/naqi.jpeg" alt=""
+              class="smooth-edges flex flex-col w-full aspect-square object-cover h-auto" />
+            <div class="absolute bottom-0 left-0 right-0 text-center">
+              <p class="text-gray-800 dark:text-slate-200 pb-7 h-full text-6xl font-nothingyoucoulddo">naqi</p>
+            </div>
+          </div>
+        </div>
+        <section class="font-normal text-center text-base md:text-start mx-3 col-span-2 md:col-span-1 my-auto">
+          <div class="block md:hidden">
+            <p class="text-3xl font-serif font-bold mb-1">For the core of my world,</p>
+            <p class="text-3xl font-serif font-bold mb-6">she is Naqi <span class="animate-wave">👋</span></p>
+          </div>
+          <p class="hidden md:block text-3xl font-serif font-bold mb-6">For the core of my world...
+            <span class="animate-wave">💗</span>
+          </p>
+          <p class="mb-4">
+            She is my world — not something to own, but the center I lean on.  
+            The quiet reason the morning feels softer, the light that makes my sky whole.
+          </p>
+          <p class="mb-4">
+            In her eyes, I find a thousand untold stories,  
+            each glance teaching me how love can be both gentle and infinite.
+          </p>
+          <p class="mb-4">
+            She is the silence that calms my restless heart,  
+            the laughter that turns my worries into something small and fleeting.
+          </p>
+          <p class="mb-4">
+            When the world feels heavy, her presence is my refuge,  
+            reminding me that even in storms, beauty chooses to stay.
+          </p>
+          <p>
+            If life is a journey, she is not just part of the path —  
+            she is the destination, the meaning, the home my soul returns to.
+          </p>          
+        </section>
+      </div>
+    </div>
+
+    <div class="container mx-auto">
+      <div class="grid grid-cols-2 gap-14 md:gap-20">
+        <section class="font-normal text-center text-base md:text-start mx-3 col-span-2 md:col-span-1 my-auto">
+          <div class="block md:hidden">
+            <p class="text-3xl font-serif font-bold mb-1">Hello there,</p>
+            <p class="text-3xl font-serif font-bold mb-6">I'm Bagas <span class="animate-wave">👋</span></p>
+          </div>
+          <p class="hidden md:block text-3xl font-serif font-bold mb-6">I'am just a Mr.Nobody...
+            <span class="animate-wave">👤</span>
+          </p>
+          <p class="mb-4">
+            I am a fragment of a broken song, an unfinished prayer,  
+            a soul clumsy with its own shadows, learning to walk in light.  
+            I am not whole, not flawless, not the hero of any story.
+          </p>
+          <p class="mb-4">
+            Yet my heart trembles toward her like a leaf toward the sun,  
+            aching to offer love even when my hands feel empty.  
+            I stumble, I falter, but I reach for her with all I am.
+          </p>
+          <p class="mb-4">
+            She sees my ruins and does not turn away;  
+            she gathers my scattered pieces as if they were stars,  
+            making constellations where I only saw fragments.
+          </p>
+          <p class="mb-4">
+            I am not worthy, yet she holds me as though I am treasure,  
+            her kindness turning my silence into songs,  
+            her presence teaching me how to be more than my fears.
+          </p>
+          <p>
+            I am imperfect, but in loving her I find a kind of grace,  
+            and in being loved by her I become something new —  
+            not perfect, but real, and somehow enough.
+          </p>          
+        </section>
+        <div class="col-span-2 md:col-span-1">
+          <div
+            class="bg-white dark:bg-neutral-900 p-5 pb-28 m-6 md:m-12 shadow-lg border border-gray-100 dark:border-neutral-800 hover:rotate-0 transition duration-500 rotate-6 relative">
+            <img src="dist/assets/bagas.jpeg" alt=""
+              class="smooth-edges flex flex-col w-full aspect-square object-cover h-auto" />
+            <div class="absolute bottom-0 left-0 right-0 text-center">
+              <p class="text-gray-800 dark:text-slate-200 pb-7 h-full text-6xl font-nothingyoucoulddo">bagas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="max-w-screen-xl py-16 mx-auto">
+      <div class="grid grid-cols-1 gap-8 text-center mx-auto">
+        <div>
+          <p class="font-signika"><b><span class="animate-wave">💖</span>LOVE YOU, LOVE YOU MORE, LOVE YOU FOREVER<span class="animate-wave">💖</span></b></p>
+
+        </div>
+      </div>
+      <p class="mt-8 text-xs text-gray-600 dark:text-gray-300 text-center">
+        © 2025 Developed, Designed by
+        <a href="https://www.linkedin.com/in/joão-franco-452161195/" class="underline">João Franco</a>
+        and <a href="https://bagaspra16-portfolio.vercel.app/" class="underline">Bagaspra16</a>
+      </p>
+    </div>
+  </footer>
+  <!-- Script for the LightBox -->
+  <script>
+    Fancybox.bind("[data-fancybox]", {});
+  </script>
+  <script src="dist/fade_in.js"></script>
+  <script src="dist/menu.js"></script>
+  
+  <!-- Floating Playlist Icon -->
+  <div id="playlist-player" class="fixed bottom-20 right-4 md:bottom-24 md:right-6 z-50">
+    <div id="playlist-icon" class="w-12 h-12 md:w-14 md:h-14 bg-gradient-to-br from-gray-800 to-black rounded-full border-2 md:border-4 border-gray-600 flex items-center justify-center cursor-pointer shadow-xl md:shadow-2xl hover:bg-gradient-to-br hover:from-gray-700 hover:to-gray-900 transition-all duration-300 hover:scale-105 md:hover:scale-110" onclick="togglePlaylist(event)">
+      <span class="text-white text-lg md:text-xl">♪</span>
+    </div>
+    
+    <!-- Playlist Popup -->
+    <div id="playlist-popup" class="absolute bottom-full right-0 mb-2 md:mb-3 bg-gray-900 rounded-lg shadow-2xl border border-gray-700 opacity-0 transform translate-y-2 transition-all duration-300 pointer-events-none w-72 h-48 md:w-80 md:h-56 overflow-hidden">
+      <div class="p-3 h-full flex flex-col">
+        <div class="text-white text-sm font-semibold mb-3 border-b border-gray-700 pb-2 flex items-center justify-between flex-shrink-0">
+          <span>Playlist</span>
+          <span class="text-xs text-gray-400">3 songs</span>
+        </div>
+        <div id="playlist-songs" class="space-y-1 overflow-y-auto flex-1">
+          <!-- Songs will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Vinyl Record Music Player -->
+  <div id="vinyl-player" class="fixed bottom-4 right-4 md:bottom-6 md:right-20 z-50">
+    <!-- Vinyl Record -->
+    <div id="vinyl-record" class="w-12 h-12 md:w-14 md:h-14 bg-gradient-to-br from-gray-800 to-black rounded-full border-2 md:border-4 border-gray-600 shadow-xl md:shadow-2xl transition-transform duration-300 hover:scale-105 md:hover:scale-110 cursor-pointer" onclick="toggleMusic()">
+      <div class="w-full h-full rounded-full flex items-center justify-center">
+        <div class="w-4 h-4 md:w-5 md:h-5 bg-gray-400 rounded-full"></div>
+      </div>
+      <div class="absolute inset-0 rounded-full border border-gray-500 opacity-30"></div>
+      <div class="absolute inset-1 rounded-full border border-gray-400 opacity-20"></div>
+    </div>
+    
+    <!-- Play/Pause Icon -->
+    <div id="play-pause-icon" class="absolute inset-0 flex items-center justify-center text-white text-sm md:text-lg font-bold opacity-0 transition-opacity duration-300 pointer-events-none">
+      ▶
+    </div>
+  </div>
+
+  <audio id="background-music" loop>
+    <source src="dist/assets/songs/Can't Help Falling in Love - Elvis Presley.mp3" type="audio/mpeg">
+  </audio>
+
+  <style>
+    @keyframes vinyl-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .vinyl-spinning {
+      animation: vinyl-rotate 3s linear infinite;
+    }
+    
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+    
+    #vinyl-record::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 2px;
+      height: 20px;
+      background: linear-gradient(to bottom, transparent, #666, transparent);
+      border-radius: 1px;
+    }
+    
+    #vinyl-record::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(90deg);
+      width: 2px;
+      height: 20px;
+      background: linear-gradient(to bottom, transparent, #666, transparent);
+      border-radius: 1px;
+    }
+  </style>
+
+  <script>
+    let isPlaying = false;
+    let currentTrackIndex = 0;
+    let hideIconTimer = null;
+    let hidePlaylistTimer = null;
+    let isPlaylistOpen = false;
+    
+    const musicTracks = [
+      {
+        file: 'dist/assets/songs/Nothing\'s Gonna Change My Love for You - George Benson.mp3',
+        title: 'Nothing\'s Gonna Change My Love for You',
+        artist: 'George Benson'
+      },
+      {
+        file: 'dist/assets/songs/How Deep Is Your Love - Bee Gees.mp3',
+        title: 'How Deep Is Your Love',
+        artist: 'Bee Gees'
+      },
+      {
+        file: 'dist/assets/songs/Can\'t Help Falling in Love - Elvis Presley.mp3',
+        title: 'Can\'t Help Falling in Love',
+        artist: 'Elvis Presley'
+      }
+      
+    ];
+    
+    const vinylRecord = document.getElementById('vinyl-record');
+    const playPauseIcon = document.getElementById('play-pause-icon');
+    const backgroundMusic = document.getElementById('background-music');
+    const playlistPopup = document.getElementById('playlist-popup');
+    const playlistSongs = document.getElementById('playlist-songs');
+    
+    function showIcon() {
+      playPauseIcon.classList.remove('opacity-0');
+      playPauseIcon.classList.add('opacity-100');
+      
+      if (hideIconTimer) {
+        clearTimeout(hideIconTimer);
+      }
+      
+      hideIconTimer = setTimeout(() => {
+        playPauseIcon.classList.remove('opacity-100');
+        playPauseIcon.classList.add('opacity-0');
+      }, 5000);
+    }
+    
+    function toggleMusic() {
+      showIcon();
+      
+      if (isPlaying) {
+        pauseMusic();
+      } else {
+        playMusic();
+      }
+    }
+    
+    function togglePlaylist(event) {
+      event.stopPropagation();
+      
+      if (isPlaylistOpen) {
+        hidePlaylist();
+      } else {
+        showPlaylist();
+      }
+    }
+    
+    function showPlaylist() {
+      isPlaylistOpen = true;
+      playlistPopup.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      playlistPopup.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      updatePlaylist();
+      
+      if (hidePlaylistTimer) {
+        clearTimeout(hidePlaylistTimer);
+      }
+      
+      hidePlaylistTimer = setTimeout(() => {
+        hidePlaylist();
+      }, 10000);
+    }
+    
+    function hidePlaylist() {
+      isPlaylistOpen = false;
+      playlistPopup.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      playlistPopup.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      
+      if (hidePlaylistTimer) {
+        clearTimeout(hidePlaylistTimer);
+      }
+    }
+    
+    function updatePlaylist() {
+      playlistSongs.innerHTML = '';
+      musicTracks.forEach((track, index) => {
+        const songItem = document.createElement('div');
+        songItem.className = `flex items-center justify-between p-2 rounded cursor-pointer transition-colors duration-200 ${index === currentTrackIndex ? 'bg-blue-600' : 'hover:bg-gray-700'}`;
+        
+        const truncatedTitle = track.title.length > 25 ? track.title.substring(0, 25) + '...' : track.title;
+        const truncatedArtist = track.artist.length > 20 ? track.artist.substring(0, 20) + '...' : track.artist;
+        
+        songItem.innerHTML = `
+          <div class="flex-1 min-w-0">
+            <div class="text-white text-sm font-medium truncate" title="${track.title}">${truncatedTitle}</div>
+            <div class="text-gray-400 text-xs truncate" title="${track.artist}">${truncatedArtist}</div>
+          </div>
+          ${index === currentTrackIndex ? '<span class="text-green-400 text-xs ml-2 flex-shrink-0">●</span>' : ''}
+        `;
+        songItem.addEventListener('click', () => selectTrack(index));
+        playlistSongs.appendChild(songItem);
+      });
+    }
+    
+    function selectTrack(index) {
+      currentTrackIndex = index;
+      updatePlaylist();
+      
+      if (isPlaying) {
+        playMusic();
+      }
+      
+      hidePlaylist();
+    }
+    
+    function playMusic() {
+      isPlaying = true;
+      vinylRecord.classList.add('vinyl-spinning');
+      playPauseIcon.textContent = '⏸';
+      
+      backgroundMusic.src = musicTracks[currentTrackIndex].file;
+      backgroundMusic.play().catch(e => {
+        console.log('Autoplay prevented:', e);
+        pauseMusic();
+      });
+    }
+    
+    function pauseMusic() {
+      isPlaying = false;
+      vinylRecord.classList.remove('vinyl-spinning');
+      playPauseIcon.textContent = '▶';
+      backgroundMusic.pause();
+    }
+    
+    backgroundMusic.addEventListener('ended', () => {
+      currentTrackIndex = (currentTrackIndex + 1) % musicTracks.length;
+      if (isPlaying) {
+        backgroundMusic.src = musicTracks[currentTrackIndex].file;
+        backgroundMusic.play();
+      }
+      updatePlaylist();
+    });
+    
+    backgroundMusic.addEventListener('error', () => {
+      console.log('Error loading audio track');
+      pauseMusic();
+    });
+    
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#playlist-player')) {
+        hidePlaylist();
+      }
+    });
+    
+    updatePlaylist();
+  </script>
+
+  <!-- Section Navigation Script -->
+  <script>
+    function showSection(sectionId) {
+      // Hide all sections
+      const sections = document.querySelectorAll('.section-content');
+      sections.forEach(section => {
+        section.classList.add('hidden');
+      });
+      
+      // Show selected section
+      const targetSection = document.getElementById(sectionId);
+      if (targetSection) {
+        targetSection.classList.remove('hidden');
+      }
+      
+      // Update active navigation
+      updateActiveNav(sectionId);
+    }
+    
+    function updateActiveNav(activeId) {
+      // Remove active class from all nav items
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+      });
+      
+      // Add active class to current nav item
+      const activeLink = document.querySelector(`a[onclick="showSection('${activeId}')"]`);
+      if (activeLink) {
+        activeLink.classList.add('active');
+      }
+    }
+    
+    // Initialize with gallery section active
+    document.addEventListener('DOMContentLoaded', () => {
+      showSection('gallery');
+    });
+  </script>
+</body>
+
+</html>
